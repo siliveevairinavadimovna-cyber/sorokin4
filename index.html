@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://cdn.jsdelivr.net/npm/@iframe-resizer/child@5.5.9"></script>
+    <title>Вводная к видео — Плашка эксперта</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: transparent;
+            padding: 10px 0;
+        }
+
+        .expert-typing-block-5 {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .expert-photo-wrap-5 {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #f1f5f9;
+            border: 2px solid #f39237; /* Оранжевый акцент */
+        }
+
+        .expert-photo-wrap-5 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .expert-text-wrap-5 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e293b;
+            font-weight: 400;
+            min-height: 100px; 
+            flex-grow: 1;
+        }
+
+        .typing-cursor-5 {
+            color: #f39237;
+            font-weight: 700;
+            animation: blink-5 0.7s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink-5 {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .expert-typing-block-5 {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 16px;
+                padding: 20px;
+            }
+            
+            .expert-text-wrap-5 {
+                min-height: 160px;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="expert-typing-block-5">
+    <div class="expert-photo-wrap-5">
+        <img src="photo.jpg" alt="Эксперт">
+    </div>
+    <div class="expert-text-wrap-5">
+        <span id="typing-field-5"></span><span class="typing-cursor-5">|</span>
+    </div>
+</div>
+
+<script>
+    const textToType5 = "Посмотрите мою видеолекцию ниже — это наглядное руководство для разработки документов. Без этих кадров вы не сможете правильно составить регламент взаимодействия со спецслужбами и подготовить превентивные инструкции по антитеррору.";
+    
+    let charIndex5 = 0;
+    const typingSpeed5 = 25; 
+    const readPause5 = 7000; 
+    
+    const textField5 = document.getElementById('typing-field-5');
+
+    function startTyping5() {
+        if (charIndex5 < textToType5.length) {
+            textField5.textContent += textToType5.charAt(charIndex5);
+            charIndex5++;
+            setTimeout(startTyping5, typingSpeed5);
+        } else {
+            setTimeout(() => {
+                textField5.textContent = '';
+                charIndex5 = 0;
+                startTyping5();
+            }, readPause5);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', startTyping5);
+</script>
+
+</body>
+</html>
